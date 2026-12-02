@@ -414,6 +414,7 @@ async function followup(body) {
 
 // ---------- Handler ----------
 module.exports = async function handler(req, res) {
+  if (!(await require("./_lwgate")(req, res, "marketing-guru"))) return;
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   if (!hostAllowed(req)) return res.status(403).json({ error: 'This tool only runs on NuSpark sites.' });
